@@ -1,0 +1,47 @@
+name: research-eval-gate
+
+on:
+  pull_request:
+    paths:
+      - "research/**"
+      - "evals/**"
+      - "gate.py"
+      - "thresholds.json"
+      - "baseline.json"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_BACKEND: sim
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run research quality gate
+        run: python gate.py
+      - name: Comment gate results on the PR
+        if: failure() && github.event_name == 'pull_request' && hashFiles('runs/gate-summary.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('runs/gate-summary.md', 'utf8');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `## Research quality gate\n\n${body}`
+            });

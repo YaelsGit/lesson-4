@@ -7,8 +7,9 @@
 - מספר ניסיונות: 3 לכל משימה.
 - ריפו הגשה: https://github.com/YaelsGit/lesson-4
 - תאריך הרצה: 14.12.2026.
-- מדדי v1/v2/v3 חושבו בפועל מקומית על קוד הסוכן והבודקים: 30 משימות × 3 ניסיונות בכל גרסה.
-- התלות `langfuse` הותקנה בסביבת `.venv` המקומית. לא הוגדרו מפתחות Langfuse, ולכן הריצות נשמרו מקומית תחת `runs/` ולא נוצר קישור ציבורי ב־Langfuse.
+- מדדי v1/v2/v3 חושבו מקומית וב־Langfuse על קוד הסוכן והבודקים: 30 משימות × 3 ניסיונות בכל גרסה.
+- Dataset מקוון ב־Langfuse: [research/ofek-regression](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/datasets/research/ofek-regression)
+- הריצות המקוונות: [v1](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=21d92a718154b0f2) | [v2](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=5feca6fb62cee29c) | [v3](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=87a874271fafdc72)
 
 ## חלק 1: ה־dataset
 
@@ -110,7 +111,9 @@ v3 שומרת על כללי v2 ומוסיפה:
 
 **ראיות מפורטות מקומיות:** [השוואות ושופטים](docs/evidence-summary.md) | [שער v2/v3](docs/gate-evidence.md)
 
-**קישור ציבורי להשוואת הריצות ב־Langfuse:** לא נוצר, מכיוון שלא הוגדרו מפתחות Langfuse בקובץ `.env` המקומי. הראיות המקומיות המפורטות לעיל מספקות תיעוד מלא של המדדים וההיפוכים.
+**השוואת הריצות ב־Langfuse:** [v1](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=21d92a718154b0f2) | [v2](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=5feca6fb62cee29c) | [v3](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=87a874271fafdc72)
+
+הקישורים נוצרו בפרויקט Langfuse שאליו ה־Dataset והריצות הועלו. הראיות המקומיות המפורטות לעיל מספקות תיעוד מלא של המדדים וההיפוכים.
 
 ## חלק 5: שער האיכות (CI/CD)
 
@@ -140,3 +143,7 @@ v3 שומרת על כללי v2 ומוסיפה:
 - `baseline.json` — baseline מאושר של v3.
 - `gate.py` — שער האיכות.
 - `.github/workflows/eval-gate.yml` — GitHub Actions.
+
+**השוואת הריצות ב־Langfuse:** [v1](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=21d92a718154b0f2) | [v2](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=5feca6fb62cee29c) | [v3](https://cloud.langfuse.com/project/cmxnrke5z055nad0ew5fvsxq6/experiments/results?baseline=87a874271fafdc72)
+
+הקישורים זמינים בפרויקט Langfuse שאליו ה־Dataset והריצות הועלו. הראיות המקומיות המפורטות לעיל מספקות תיעוד מלא של המדדים וההיפוכים.
